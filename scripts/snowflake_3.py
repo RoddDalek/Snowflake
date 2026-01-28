@@ -4,7 +4,7 @@
     Purpose: Function to create a GDS file for the structure of Snowflake III.
 """
 
-from scripts.utils.aux_func import calc_rect_polygon, calc_octa_polygon, calc_arrow_polygon
+from scripts.utils.aux_func import calc_rect_polygon, calc_octa_polygon, calc_arrow_polygon, read_pars_file
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +13,7 @@ import math
 
 class SnowflakeIII:
 
-    def __init__(self, centre=(0, 0), size=2000, buffer_size=10):
+    def __init__(self, centre=(0, 0), size=2000, buffer_size=10, file=None):
 
         def generate_centre_text(centre, text, text_size):
 
@@ -157,11 +157,11 @@ class SnowflakeIII:
                 lib.add(item)
             lib.add(self.cell)
 
-            cwd = os
+            cwd = Path(__file__).parent.parent
+            data = cwd / "gds_files" / "snowflake_III.gds"
 
-
-            lib.write_gds(r"\\gds_files\\snowflake_III.gds")
-            print(gdstk.gds_info(r"\gds_files\snowflake_III.gds"))
+            lib.write_gds(data)
+            # print(gdstk.gds_info(data))
 
         # Designate basic properties
         self.centre, self.size, self.buffer_size = centre, size, buffer_size
@@ -179,15 +179,23 @@ class SnowflakeIII:
         for area in areas:
             self.cell.add(area)
 
-        # Select parameters for the areas
-        areas = [construct_area(areas[0], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
-                 construct_area(areas[1], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
-                 construct_area(areas[2], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
-                 construct_area(areas[3], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
-                 construct_area(areas[4], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
-                 construct_area(areas[5], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
-                 construct_area(areas[6], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
-                 construct_area(areas[7], "hexagonal", 1.024, 1, 0, "arrow", 0.395, chiral=True)]
+        # Select parameters for the areas or read file with the parameters
+        if file:
+            aux_areas = []
+            pars = read_pars_file(file)
+            for i in range(0, len(pars)):
+                aux_areas.append(construct_area(areas[i], pars[i][0], float(pars[i][1]), float(pars[i][2]),
+                                                float(pars[i][3]), pars[i][4], float(pars[i][5]), chiral=pars[i][6]))
+            areas = aux_areas
+        else:
+            areas = [construct_area(areas[0], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
+                     construct_area(areas[1], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
+                     construct_area(areas[2], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
+                     construct_area(areas[3], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
+                     construct_area(areas[4], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
+                     construct_area(areas[5], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
+                     construct_area(areas[6], "hexagonal", 1.008, 1, 0, "arrow", 0.395, chiral=True),
+                     construct_area(areas[7], "hexagonal", 1.024, 1, 0, "arrow", 0.395, chiral=True)]
 
         # Add elements to the cell.
         for area in areas:
@@ -202,4 +210,4 @@ class SnowflakeIII:
 
 
 if __name__ == '__main__':
-    snowflake_III = SnowflakeIII()
+    snowflake_III = SnowflakeIII(file=r"C:\Users\canetr1\OneDrive - Aalto University\PycharmProjects\Snowflake\gds_files\pars_file.txt")

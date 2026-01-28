@@ -84,3 +84,14 @@ def render_text(text, size=None, position=(0, 0), font_prop=None, tolerance=0.1)
 def create_pad(pad_size: float):
     aux_pad = gdstk.Polygon(calc_rect_polygon((0, 0), pad_size, pad_size))
     return aux_pad
+
+
+def read_pars_file(path):
+
+    pars = []
+    with open(path, "r") as f:
+        lines = f.readlines()
+    for line in lines:
+        pars.append(line.split(", "))
+    return pars
+

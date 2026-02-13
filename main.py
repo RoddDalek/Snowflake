@@ -5,7 +5,12 @@
 """
 
 
+mode = 'batch'
 
 
 if __name__ == '__main__':
-    pass
+
+    if mode == 'batch':
+        pass
+    else:
+        pass

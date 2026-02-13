@@ -1,7 +1,5 @@
 """
-    aux_func.py
-    Author: Rodolfo Canet
-    Purpose: To hold functions that can be used with the gdstk library in multiple GDS creation.
+    Hold functions that can be used with the gdstk library in multiple GDS creation.
 """
 
 import gdstk

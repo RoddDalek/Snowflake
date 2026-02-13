@@ -1,8 +1,8 @@
-hexagonal, 1, 1, 0, arrow, 0.5, False
+hexagonal, 1, 1, 0, pillar, 0.5, False
 hexagonal, 1.5, 1, 0, arrow, 1, True
-hexagonal, 2, 1, 0, arrow, 0.5, False
+hexagonal, 2, 1, 0, pillar, 0.5, False
 hexagonal, 2.5, 1, 0, arrow, 1, True
-hexagonal, 3, 1, 0, arrow, 0.5, False
+hexagonal, 3, 1, 0, pillar, 0.5, False
 hexagonal, 3.5, 1, 0, arrow, 1, True
-hexagonal, 4, 1, 0, arrow, 0.5, False
+hexagonal, 4, 1, 0, pillar, 0.5, False
 hexagonal, 4.5, 1, 0, arrow, 1, True
